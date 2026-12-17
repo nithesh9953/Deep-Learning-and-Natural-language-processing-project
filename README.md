@@ -1,11 +1,43 @@
-# Corn Leaf Disease Classification 🌽
+# Corn Leaf Intelligence Dashboard
 
-## Why I Built This
-Crop diseases wipe out massive portions of corn harvests every year, and catching them early is the hardest part for farmers. While working on this problem, I noticed that many existing plant disease datasets were either imbalanced or lacked clean, real-world field photos. 
+A deep learning educational web application developed using Python, Flask and TensorFlow for corn leaf image analysis.
 
-To bridge that gap, I put together a balanced, **4,000-image dataset** on [Kaggle](https://www.kaggle.com/datasets/ndisan/corn-leaf-disease) and built a deep learning pipeline to accurately tell healthy leaves apart from three common diseases: **Leaf Blight**, **Leaf Spot**, and **Leaf Rust**.
+## Project Modules
 
-## How the Data Was Collected
-Rather than relying purely on scraped internet photos, a huge part of this dataset comes straight from the field:
-* **On-the-ground capture:** Photos were taken across a 10-hectare corn farm in Polagan Village, Sampang District using a 16 MP mobile camera. To keep the model focused on the leaf texture and spots rather than messy soil or sky backgrounds, a plain white sheet of paper was held behind each leaf during capture.
-* **Balancing the classes:** These field photos were combined with existing samples from the *Corn-or-maize-leaf-disease* dataset so every single category has an equal **1,000 RGB images** (4,000 total).
+- Perceptron AND Gate
+- Perceptron OR Gate
+- MLP XOR Gate
+- Dataset Visualization
+- Exploratory Data Analysis
+- Artificial Neural Network
+- Convolutional Neural Network
+- ANN vs CNN Model Comparison
+
+## Technologies Used
+
+- Python
+- Flask
+- TensorFlow and Keras
+- NumPy
+- Matplotlib
+- HTML and CSS
+- PyCharm
+
+## Dataset
+
+Bercak Daun – Corn Gray Spot leaf images.
+
+## Installation
+
+1. Install the dependencies using `pip install -r requirements.txt`.
+2. Place the dataset images inside `dataset/Corn_Gray_Spot/`.
+3. Train ANN using `python ANN/ann_model.py`.
+4. Train CNN using `python CNN/cnn_model.py`.
+5. Start the application using `python main.py`.
+6. Open http://127.0.0.1:5000/ in your browser.
+
+## Model Evaluation
+
+The ANN and CNN autoencoders are evaluated using training loss, validation loss and mean squared reconstruction error.
+
+The project demonstrates image reconstruction rather than disease classification because the dataset contains a single disease category.
