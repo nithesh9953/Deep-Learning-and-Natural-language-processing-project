@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>EDA Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div style="padding:35px;">
+
+    <a href="/">← Back to Dashboard</a>
+
+    <h1 style="color:#fb923c;">
+        Exploratory Data Analysis
+    </h1>
+
+    <p>Bercak Daun - Corn Leaf Dataset</p>
+
+    <section class="stats">
+
+        <div class="stat cyan">
+            <h2>{{ total }}</h2>
+            <p>Total Images</p>
+        </div>
+
+        <div class="stat green">
+            <h2>{{ original }}</h2>
+            <p>Original Images</p>
+        </div>
+
+        <div class="stat purple">
+            <h2>{{ augmented }}</h2>
+            <p>Augmented Images</p>
+        </div>
+
+        <div class="stat orange">
+            <h2>1</h2>
+            <p>Disease Category</p>
+        </div>
+
+    </section>
+
+    <section class="cards">
+
+        <div class="card cyan">
+
+            <h3>Image Distribution</h3>
+
+            <img src="{{ url_for('static', filename='charts/distribution.png') }}"
+                 style="width:100%;">
+
+        </div>
+
+        <div class="card purple">
+
+            <h3>RGB Colour Distribution</h3>
+
+            <img src="{{ url_for('static', filename='charts/rgb.png') }}"
+                 style="width:100%;">
+
+        </div>
+
+        <div class="card orange">
+
+            <h3>Brightness Distribution</h3>
+
+            <img src="{{ url_for('static', filename='charts/brightness.png') }}"
+                 style="width:100%;">
+
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

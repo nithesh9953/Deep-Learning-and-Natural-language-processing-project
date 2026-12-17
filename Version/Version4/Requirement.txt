@@ -1,0 +1,8 @@
+
+Flask
+tensorflow
+numpy
+matplotlib
+Pillow
+pandas
+opencv-python

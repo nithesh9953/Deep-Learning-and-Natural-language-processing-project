@@ -1,0 +1,81 @@
+
+<header class="project-topbar">
+
+    <button class="project-menu-button"
+            onclick="document.body.classList.toggle('sidebar-open')">
+
+        ☰
+
+    </button>
+
+    <div class="project-logo">🌿</div>
+
+    <div>
+        <h2>Corn Leaf Intelligence</h2>
+        <p>Deep Learning Laboratory - Version 1.0</p>
+    </div>
+
+</header>
+
+
+<aside class="project-sidebar">
+
+    <div class="project-nav-label">
+        WORKSPACE
+    </div>
+
+    <a href="/"
+       class="{{ 'active' if request.path == '/' else '' }}">
+        🏠 Home
+    </a>
+
+
+    <div class="project-nav-label">
+        DATASET
+    </div>
+
+    <a href="/dataset"
+       class="{{ 'active' if request.path == '/dataset' else '' }}">
+        Load Dataset
+    </a>
+
+    <a href="/eda"
+       class="{{ 'active' if request.path == '/eda' else '' }}">
+        EDA Analysis
+    </a>
+
+
+    <div class="project-nav-label">
+        PERCEPTRON
+    </div>
+
+    <a href="/and"
+       class="{{ 'active' if request.path == '/and' else '' }}">
+        AND Gate
+    </a>
+
+    <a href="/or"
+       class="{{ 'active' if request.path == '/or' else '' }}">
+        OR Gate
+    </a>
+
+
+    <div class="project-nav-label">
+        MLP
+    </div>
+
+    <a href="/mlp"
+       class="{{ 'active' if request.path == '/mlp' else '' }}">
+        XOR Gate
+    </a>
+
+
+    <div class="project-sidebar-footer">
+
+        <p>● Version 1.0</p>
+
+        <small>Neural Network Fundamentals</small>
+
+    </div>
+
+</aside>

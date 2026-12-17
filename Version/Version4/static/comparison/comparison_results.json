@@ -1,0 +1,50 @@
+{
+    "models": {
+        "ResNet50": {
+            "model": "ResNet50",
+            "image_size": 128,
+            "epochs": 30,
+            "training_loss": 0.009780989028513432,
+            "validation_loss": 0.011185786686837673,
+            "best_validation_loss": 0.011185786686837673,
+            "test_loss": 0.010976969264447689,
+            "test_mae": 0.0758822038769722,
+            "threshold": 0.022113346494734287,
+            "total_test_images": 86,
+            "accepted_images": 80,
+            "acceptance_rate": 93.02325581395348
+        },
+        "ConvNeXtTiny": {
+            "model": "ConvNeXtTiny",
+            "image_size": 128,
+            "epochs": 30,
+            "training_loss": 0.005203937646001577,
+            "validation_loss": 0.006958261597901583,
+            "best_validation_loss": 0.006958261597901583,
+            "test_loss": 0.0068198274821043015,
+            "test_mae": 0.05800598859786987,
+            "threshold": 0.013689503772184253,
+            "total_test_images": 86,
+            "accepted_images": 79,
+            "acceptance_rate": 91.86046511627907
+        },
+        "EfficientNetB0": {
+            "model": "EfficientNetB0",
+            "image_size": 128,
+            "epochs": 12,
+            "training_loss": 0.018167566508054733,
+            "validation_loss": 0.04175582528114319,
+            "best_validation_loss": 0.025346603244543076,
+            "test_loss": 0.0267499927431345,
+            "test_mae": 0.12793229520320892,
+            "threshold": 0.050703879445791245,
+            "total_test_images": 86,
+            "accepted_images": 79,
+            "acceptance_rate": 91.86046511627907
+        }
+    },
+    "best_reconstruction_model": "ConvNeXtTiny",
+    "best_mae_model": "ConvNeXtTiny",
+    "highest_acceptance_model": "ResNet50",
+    "best_validation_model": "ConvNeXtTiny"
+}

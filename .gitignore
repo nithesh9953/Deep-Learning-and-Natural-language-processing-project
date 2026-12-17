@@ -1,0 +1,16 @@
+
+.venv/
+venv/
+.idea/
+__pycache__/
+dataset/
+processed_dataset/
+backups/
+*.keras
+*.h5
+*.pyc
+*.zip
+.env
+.env.*
+*.pem
+*.key

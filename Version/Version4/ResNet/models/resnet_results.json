@@ -1,0 +1,14 @@
+{
+    "model": "ResNet50",
+    "image_size": 128,
+    "epochs": 30,
+    "training_loss": 0.009780989028513432,
+    "validation_loss": 0.011185786686837673,
+    "best_validation_loss": 0.011185786686837673,
+    "test_loss": 0.010976969264447689,
+    "test_mae": 0.0758822038769722,
+    "threshold": 0.022113346494734287,
+    "total_test_images": 86,
+    "accepted_images": 80,
+    "acceptance_rate": 93.02325581395348
+}

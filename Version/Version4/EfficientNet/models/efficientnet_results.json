@@ -1,0 +1,14 @@
+{
+    "model": "EfficientNetB0",
+    "image_size": 128,
+    "epochs": 12,
+    "training_loss": 0.018167566508054733,
+    "validation_loss": 0.04175582528114319,
+    "best_validation_loss": 0.025346603244543076,
+    "test_loss": 0.0267499927431345,
+    "test_mae": 0.12793229520320892,
+    "threshold": 0.050703879445791245,
+    "total_test_images": 86,
+    "accepted_images": 79,
+    "acceptance_rate": 91.86046511627907
+}

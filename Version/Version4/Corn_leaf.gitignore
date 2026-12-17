@@ -1,0 +1,15 @@
+
+.venv/
+venv/
+.idea/
+__pycache__/
+*.pyc
+.env
+*.log
+*.zip
+*.keras
+*.h5
+dataset/
+static/charts/
+processed_dataset_backup/
+classification_dataset/

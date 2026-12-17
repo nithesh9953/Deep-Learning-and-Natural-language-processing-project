@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>ANN Model</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div style="padding:35px;">
+
+    <a href="/">← Back to Dashboard</a>
+
+    <h1 style="color:#f472b6;">
+        Artificial Neural Network
+    </h1>
+
+    <p>Corn Leaf Image Reconstruction using ANN</p>
+
+    <section class="stats">
+
+        <div class="stat cyan">
+            <h2>20</h2>
+            <p>Training Epochs</p>
+        </div>
+
+        <div class="stat purple">
+            <h2>64 × 64</h2>
+            <p>Input Size</p>
+        </div>
+
+        <div class="stat orange">
+            <h2>Adam</h2>
+            <p>Optimizer</p>
+        </div>
+
+        <div class="stat green">
+            <h2>MSE</h2>
+            <p>Loss Function</p>
+        </div>
+
+    </section>
+
+    {% if chart %}
+    <div class="card pink">
+
+        <h2>ANN Training Performance</h2>
+
+        <img src="data:image/png;base64,{{ chart }}"
+             style="width:100%; max-width:800px;">
+
+    </div>
+    {% endif %}
+
+    <br>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <h2 style="color:#f472b6;">
+            Upload Corn Leaf Image
+        </h2>
+
+        <input type="file" name="file"
+               accept="image/*" required>
+
+        <button type="submit">
+            Analyze Using ANN
+        </button>
+
+    </form>
+
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+
+    {% if error is defined %}
+
+        <h2>Analysis Result</h2>
+
+        <div class="cards">
+
+            <div class="card cyan">
+
+                <h3>Original Image</h3>
+
+                <img src="data:image/png;base64,{{ original }}"
+                     style="width:100%;">
+
+            </div>
+
+            <div class="card pink">
+
+                <h3>Reconstructed Image</h3>
+
+                <img src="data:image/png;base64,{{ reconstructed }}"
+                     style="width:100%;">
+
+            </div>
+
+            <div class="card green">
+
+                <h3>Reconstruction Error</h3>
+
+                <h2>{{ error }}</h2>
+
+                <p>Lower error means better reconstruction.</p>
+
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

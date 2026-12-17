@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ model_name }}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        body {
+            background: #0b1420;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+            padding: 35px;
+        }
+
+        .model-title {
+            color: {{ color }};
+            font-size: 36px;
+        }
+
+        .model-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .model-card {
+            background: #142333;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #334155;
+        }
+
+        .model-card h2 {
+            color: {{ color }};
+            margin: 10px 0;
+        }
+
+        .model-card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .graph-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        button {
+            background: {{ color }};
+            color: #0b1420;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        input[type="file"] {
+            padding: 15px;
+            max-width: 100%;
+            background: #1e293b;
+            color: white;
+            border-radius: 8px;
+        }
+
+        .note {
+            background: #1e293b;
+            border-left: 4px solid {{ color }};
+            padding: 15px;
+            margin-top: 25px;
+        }
+
+        a {
+            color: #22d3ee;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/">← Back to Dashboard</a>
+
+    <h1 class="model-title">{{ model_name }}</h1>
+
+    <p>{{ description }}</p>
+
+    <p>Bercak Daun Dataset | CPU Training</p>
+
+    <div class="model-grid">
+
+        <div class="model-card">
+
+            <p>Training Epochs</p>
+
+            <h2>{{ results.epochs }}</h2>
+
+        </div>
+
+        <div class="model-card">
+
+            <p>Test Acceptance Rate</p>
+
+            <h2>
+                {{ "%.2f"|format(results.acceptance_rate) }}%
+            </h2>
+
+        </div>
+
+        <div class="model-card">
+
+            <p>Test Reconstruction Loss</p>
+
+            <h2>
+                {{ "%.6f"|format(results.test_loss) }}
+            </h2>
+
+        </div>
+
+        <div class="model-card">
+
+            <p>Mean Absolute Error</p>
+
+            <h2>
+                {{ "%.6f"|format(results.test_mae) }}
+            </h2>
+
+        </div>
+
+        <div class="model-card">
+
+            <p>Best Validation Loss</p>
+
+            <h2>
+                {{ "%.6f"|format(results.best_validation_loss) }}
+            </h2>
+
+        </div>
+
+        <div class="model-card">
+
+            <p>Input Image Size</p>
+
+            <h2>
+                {{ results.image_size }} × {{ results.image_size }}
+            </h2>
+
+        </div>
+
+    </div>
+
+    <h2>Model Performance Graphs</h2>
+
+    <div class="graph-grid">
+
+        <div class="model-card">
+
+            <h3>Training Performance</h3>
+
+            <img src="{{ url_for(
+                'advanced_graph',
+                model_key=model_key,
+                graph='training'
+            ) }}">
+
+        </div>
+
+        <div class="model-card">
+
+            <h3>Reconstruction Errors</h3>
+
+            <img src="{{ url_for(
+                'advanced_graph',
+                model_key=model_key,
+                graph='errors'
+            ) }}">
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="model-card">
+
+        <h2>Upload Corn Leaf Image</h2>
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            <input type="file"
+                   name="file"
+                   accept="image/*"
+                   required>
+
+            <br>
+
+            <button type="submit">
+
+                Analyze Using {{ model_name }}
+
+            </button>
+
+        </form>
+
+        {% if message %}
+
+            <p style="color:#fb923c;">
+
+                {{ message }}
+
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    {% if error is defined %}
+
+    <h2>Image Analysis Results</h2>
+
+    <div class="model-grid">
+
+        <div class="model-card">
+
+            <h3>Original Image</h3>
+
+            <img src="data:image/png;base64,{{ original }}">
+
+        </div>
+
+        <div class="model-card">
+
+            <h3>Reconstructed Image</h3>
+
+            <img src="data:image/png;base64,{{ reconstructed }}">
+
+        </div>
+
+        <div class="model-card">
+
+            <h3>Reconstruction Error</h3>
+
+            <h2>{{ "%.6f"|format(error) }}</h2>
+
+            <p>Validation Threshold</p>
+
+            <h2>{{ "%.6f"|format(results.threshold) }}</h2>
+
+            <h3 style="color:{{ status_color }};">
+
+                {{ status }}
+
+            </h3>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <div class="note">
+
+        <strong>Model Information:</strong>
+
+        This model performs one-class image reconstruction
+        using the Bercak Daun dataset.
+
+        Acceptance rate is not disease classification accuracy.
+
+    </div>
+
+</div>
+
+</body>
+</html>

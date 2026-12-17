@@ -1,0 +1,752 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Corn Leaf Intelligence</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        .workspace-heading {
+            color: #94a3b8;
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .welcome-title {
+            color: #f1f5f9;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .hero-banner {
+            background: linear-gradient(
+                135deg,
+                #103c38,
+                #10252f,
+                #17243b
+            );
+            padding: 35px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            border: 1px solid #24534d;
+        }
+
+        .hero-banner h1 {
+            color: white;
+            font-size: clamp(26px, 4vw, 40px);
+            line-height: 1.5;
+            margin: 15px 0;
+        }
+
+        .hero-banner h1 span {
+            color: #34d399;
+        }
+
+        .hero-banner p {
+            color: #b6c8d5;
+            line-height: 1.7;
+        }
+
+        .hero-label {
+            color: #94a3b8;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background: #059669;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .hero-button:hover {
+            background: #10b981;
+            box-shadow: 0 0 18px #059669;
+        }
+
+        .dashboard-note {
+            background: #142333;
+            border-left: 4px solid #34d399;
+            border-radius: 8px;
+            padding: 20px;
+            color: #b6c8d5;
+            line-height: 1.7;
+            margin-top: 30px;
+        }
+
+        .dashboard-note strong {
+            color: #34d399;
+        }
+
+        .lab-card {
+            min-width: 0;
+            overflow-wrap: break-word;
+        }
+
+        .lab-grid {
+            grid-template-columns:
+                repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        @media (max-width: 600px) {
+
+            .hero-banner {
+                padding: 20px;
+            }
+
+            .lab-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="lab-body project-layout">
+
+{% include "sidebar.html" %}
+
+<main class="lab-container">
+
+
+    <!-- WORKSPACE HEADER -->
+
+    <div class="workspace-heading">
+
+        WORKSPACE / PROJECT OVERVIEW
+
+    </div>
+
+    <h1 class="welcome-title">
+
+        Welcome to your Deep Learning Lab
+
+    </h1>
+
+
+    <!-- HERO BANNER -->
+
+    <section class="hero-banner">
+
+        <div class="hero-label">
+
+            INTELLIGENT AGRICULTURE
+
+        </div>
+
+        <h1>
+
+            From simple logic to
+
+            <br>
+
+            <span>corn leaf analysis.</span>
+
+        </h1>
+
+        <p>
+
+            Explore Perceptron, MLP, ANN, CNN,
+            RNN, ResNet50, ConvNeXtTiny and
+            EfficientNetB0 using the Bercak Daun
+            corn leaf dataset.
+
+        </p>
+
+        <a href="#deep-learning"
+           class="hero-button">
+
+            Explore Deep Learning Models →
+
+        </a>
+
+    </section>
+
+
+    <!-- PROJECT SUMMARY -->
+
+    <div class="lab-grid">
+
+        <div class="lab-card lab-cyan">
+
+            <span class="lab-icon">🖼️</span>
+
+            <h2>1,000</h2>
+
+            <p>Source Dataset Images</p>
+
+        </div>
+
+        <div class="lab-card lab-purple">
+
+            <span class="lab-icon">🧠</span>
+
+            <h2>8</h2>
+
+            <p>Neural Network Types</p>
+
+        </div>
+
+        <div class="lab-card lab-green">
+
+            <span class="lab-icon">🔬</span>
+
+            <h2>6</h2>
+
+            <p>Image Reconstruction Models</p>
+
+        </div>
+
+        <div class="lab-card lab-orange">
+
+            <span class="lab-icon">💻</span>
+
+            <h2>CPU</h2>
+
+            <p>Training Environment</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         PERCEPTRON AND MLP
+         ===================================== -->
+
+    <h2 class="lab-section">
+
+        01 — Neural Network Fundamentals
+
+    </h2>
+
+    <div class="lab-grid">
+
+        <a href="/and"
+           class="lab-card lab-cyan">
+
+            <span class="lab-icon">⚙️</span>
+
+            <h2>AND Gate</h2>
+
+            <p>Single Layer Perceptron</p>
+
+            <p>
+
+                Understand AND logic operations
+                using a basic neural network.
+
+            </p>
+
+            <span>Open AND Gate →</span>
+
+        </a>
+
+        <a href="/or"
+           class="lab-card lab-green">
+
+            <span class="lab-icon">⚙️</span>
+
+            <h2>OR Gate</h2>
+
+            <p>Single Layer Perceptron</p>
+
+            <p>
+
+                Explore binary inputs and
+                OR logic predictions.
+
+            </p>
+
+            <span>Open OR Gate →</span>
+
+        </a>
+
+        <a href="/mlp"
+           class="lab-card lab-purple">
+
+            <span class="lab-icon">🧠</span>
+
+            <h2>XOR Gate</h2>
+
+            <p>Multi-Layer Perceptron</p>
+
+            <p>
+
+                Understand nonlinear logic
+                using multiple network layers.
+
+            </p>
+
+            <span>Open XOR Gate →</span>
+
+        </a>
+
+    </div>
+
+
+    <!-- =====================================
+         DATASET AND EDA
+         ===================================== -->
+
+    <h2 class="lab-section">
+
+        02 — Dataset & Exploratory Data Analysis
+
+    </h2>
+
+    <div class="lab-grid">
+
+        <a href="/dataset"
+           class="lab-card lab-yellow">
+
+            <span class="lab-icon">📁</span>
+
+            <h2>Load Dataset</h2>
+
+            <p>Bercak Daun Corn Leaf Dataset</p>
+
+            <p>
+
+                Explore the original
+                Corn Gray Spot images.
+
+            </p>
+
+            <span>Explore Dataset →</span>
+
+        </a>
+
+        <a href="/eda"
+           class="lab-card lab-orange">
+
+            <span class="lab-icon">📊</span>
+
+            <h2>EDA Analysis</h2>
+
+            <p>Exploratory Data Analysis</p>
+
+            <p>
+
+                View image statistics,
+                dataset properties and graphs.
+
+            </p>
+
+            <span>View Analysis →</span>
+
+        </a>
+
+    </div>
+
+
+    <!-- =====================================
+         ANN, CNN AND RNN
+         ===================================== -->
+
+    <h2 class="lab-section" id="deep-learning">
+
+        03 — Deep Learning Models
+
+    </h2>
+
+    <div class="lab-grid">
+
+
+        <!-- ANN MODEL -->
+
+        <a href="/ann"
+           class="lab-card lab-pink">
+
+            <span class="lab-icon">🧠</span>
+
+            <h2>ANN Model</h2>
+
+            <p>Artificial Neural Network</p>
+
+            <p>
+
+                Dense neural network based
+                image reconstruction.
+
+            </p>
+
+            <p>Input Size: 64 × 64</p>
+
+            <span>Analyze Using ANN →</span>
+
+        </a>
+
+
+        <!-- CNN MODEL -->
+
+        <a href="/cnn"
+           class="lab-card lab-green">
+
+            <span class="lab-icon">🔬</span>
+
+            <h2>CNN Model</h2>
+
+            <p>Convolutional Neural Network</p>
+
+            <p>
+
+                Spatial feature extraction
+                and corn leaf reconstruction.
+
+            </p>
+
+            <p>Input Size: 64 × 64</p>
+
+            <span>Analyze Using CNN →</span>
+
+        </a>
+
+
+        <!-- RNN MODEL -->
+
+        <a href="/rnn"
+           class="lab-card lab-yellow">
+
+            <span class="lab-icon">🔁</span>
+
+            <h2>RNN Model</h2>
+
+            <p>Recurrent Neural Network</p>
+
+            <p>
+
+                Sequential pixel-row learning
+                and image reconstruction.
+
+            </p>
+
+            <p>Input Size: 128 × 128</p>
+
+            <span>Analyze Using RNN →</span>
+
+        </a>
+
+    </div>
+
+
+    <!-- =====================================
+         ADVANCED DEEP LEARNING MODELS
+         ===================================== -->
+
+    <h2 class="lab-section">
+
+        04 — Advanced Deep Learning Architectures
+
+    </h2>
+
+    <div class="lab-grid">
+
+
+        <!-- RESNET50 -->
+
+        <a href="/resnet"
+           class="lab-card lab-cyan">
+
+            <span class="lab-icon">🔗</span>
+
+            <h2>ResNet50</h2>
+
+            <p>Residual Neural Network</p>
+
+            <p>
+
+                Deep image feature extraction
+                using residual connections.
+
+            </p>
+
+            <p>Input Size: 128 × 128</p>
+
+            <span>Explore ResNet50 →</span>
+
+        </a>
+
+
+        <!-- CONVNEXTTINY -->
+
+        <a href="/convnext"
+           class="lab-card lab-purple">
+
+            <span class="lab-icon">🧩</span>
+
+            <h2>ConvNeXtTiny</h2>
+
+            <p>Modern Convolutional Architecture</p>
+
+            <p>
+
+                Advanced convolutional feature
+                extraction and image reconstruction.
+
+            </p>
+
+            <p>Input Size: 128 × 128</p>
+
+            <span>Explore ConvNeXtTiny →</span>
+
+        </a>
+
+
+        <!-- EFFICIENTNETB0 -->
+
+        <a href="/efficientnet"
+           class="lab-card lab-green">
+
+            <span class="lab-icon">⚡</span>
+
+            <h2>EfficientNetB0</h2>
+
+            <p>Efficient Deep Neural Network</p>
+
+            <p>
+
+                Parameter-efficient feature
+                extraction and reconstruction.
+
+            </p>
+
+            <p>Input Size: 128 × 128</p>
+
+            <span>Explore EfficientNetB0 →</span>
+
+        </a>
+
+    </div>
+
+
+    <!-- =====================================
+         MODEL COMPARISON AND EVALUATION
+         ===================================== -->
+
+    <h2 class="lab-section">
+
+        05 — Model Evaluation & Comparison
+
+    </h2>
+
+    <div class="lab-grid">
+
+
+        <!-- ANN VS CNN -->
+
+        <a href="/testing"
+           class="lab-card lab-orange">
+
+            <span class="lab-icon">📈</span>
+
+            <h2>ANN vs CNN</h2>
+
+            <p>Basic Model Comparison</p>
+
+            <p>
+
+                Compare image reconstruction
+                and prediction errors.
+
+            </p>
+
+            <span>Compare Models →</span>
+
+        </a>
+
+
+        <!-- ADVANCED COMPARISON -->
+
+        <a href="/comparison"
+           class="lab-card lab-purple">
+
+            <span class="lab-icon">📊</span>
+
+            <h2>Advanced Model Comparison</h2>
+
+            <p>
+
+                ResNet50 vs ConvNeXtTiny
+                vs EfficientNetB0
+
+            </p>
+
+            <p>
+
+                Compare training loss,
+                validation loss, MSE and MAE.
+
+            </p>
+
+            <span>View Advanced Results →</span>
+
+        </a>
+
+
+        <!-- FINAL EVALUATION -->
+
+        <a href="/final_evaluation"
+           class="lab-card lab-yellow">
+
+            <span class="lab-icon">🏆</span>
+
+            <h2>Final Model Evaluation</h2>
+
+            <p>Complete Model Performance Report</p>
+
+            <p>
+
+                View available evaluation results,
+                graphs and downloadable reports.
+
+            </p>
+
+            <span>View Final Results →</span>
+
+        </a>
+
+    </div>
+
+
+    <!-- =====================================
+         PROJECT INFORMATION
+         ===================================== -->
+
+    <h2 class="lab-section">
+
+        06 — Project Information
+
+    </h2>
+
+    <div class="lab-grid">
+
+        <div class="lab-card lab-green">
+
+            <span class="lab-icon">🌿</span>
+
+            <h2>Bercak Daun</h2>
+
+            <p>Dataset Name</p>
+
+            <p>Corn Gray Spot Images</p>
+
+        </div>
+
+        <div class="lab-card lab-cyan">
+
+            <span class="lab-icon">🎯</span>
+
+            <h2>90%+</h2>
+
+            <p>Target Acceptance Rate</p>
+
+            <p>One-Class Image Reconstruction</p>
+
+        </div>
+
+        <div class="lab-card lab-purple">
+
+            <span class="lab-icon">🐍</span>
+
+            <h2>Python</h2>
+
+            <p>Development Language</p>
+
+            <p>PyCharm IDE</p>
+
+        </div>
+
+        <div class="lab-card lab-orange">
+
+            <span class="lab-icon">🌐</span>
+
+            <h2>Flask</h2>
+
+            <p>Web Application Framework</p>
+
+            <p>TensorFlow & Keras</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- RESEARCH INFORMATION -->
+
+    <div class="dashboard-note">
+
+        <strong>Research Information:</strong>
+
+        This project uses the Bercak Daun dataset
+        for one-class corn leaf image reconstruction.
+
+        Model performance is evaluated using
+        Mean Squared Error (MSE),
+        Mean Absolute Error (MAE)
+        and test acceptance rate.
+
+        Acceptance rate is not disease
+        classification accuracy.
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer class="lab-footer">
+
+        <h3 style="color:#34d399;">
+
+            🌿 Corn Leaf Intelligence
+
+        </h3>
+
+        <p>
+
+            Deep Learning Laboratory &
+            Analysis Dashboard
+
+        </p>
+
+        <p>
+
+            Python | Flask | TensorFlow |
+            Keras | NumPy | Matplotlib
+
+        </p>
+
+        <p>
+
+            Bercak Daun Dataset |
+            Intelligent Agriculture Project
+
+        </p>
+
+    </footer>
+
+</main>
+
+</body>
+
+</html>

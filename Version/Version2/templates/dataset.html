@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Load Dataset</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div style="padding:35px;">
+
+    <a href="/">← Back to Dashboard</a>
+
+    <h1 style="color:#fbbf24;">Corn Leaf Dataset</h1>
+
+    <p>Dataset Name: Bercak Daun</p>
+
+    <section class="stats">
+
+        <div class="stat cyan">
+            <h2>{{ total }}</h2>
+            <p>Total Loaded Images</p>
+        </div>
+
+        <div class="stat green">
+            <h2>1</h2>
+            <p>Disease Category</p>
+        </div>
+
+        <div class="stat purple">
+            <h2>128 × 128</h2>
+            <p>Model Input Size</p>
+        </div>
+
+        <div class="stat orange">
+            <h2>RGB</h2>
+            <p>Colour Channels</p>
+        </div>
+
+    </section>
+
+    <h2>Dataset Images</h2>
+
+    <section class="cards">
+
+        {% for image in images %}
+
+        <div class="card green">
+
+            <img src="{{ url_for('dataset_image', filename=image) }}"
+                 style="width:100%; height:200px;
+                        object-fit:contain; border-radius:10px;">
+
+            <h3>Corn Gray Spot</h3>
+
+            <p>{{ image }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+
+</body>
+</html>

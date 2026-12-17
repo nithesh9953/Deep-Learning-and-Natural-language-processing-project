@@ -1,0 +1,219 @@
+
+<!-- =====================================
+     TOP HEADER
+     ===================================== -->
+
+<header class="project-topbar">
+
+    <button class="project-menu-button"
+            type="button"
+            aria-label="Toggle navigation"
+            onclick="document.body.classList.toggle('sidebar-open')">
+
+        ☰
+
+    </button>
+
+    <div class="project-logo">🌿</div>
+
+    <div>
+
+        <h2>Corn Leaf Intelligence</h2>
+
+        <p>Deep Learning Laboratory & Analysis Dashboard</p>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================
+     LEFT SIDE NAVIGATION
+     ===================================== -->
+
+<aside class="project-sidebar">
+
+
+    <!-- WORKSPACE -->
+
+    <div class="project-nav-label">
+
+        WORKSPACE
+
+    </div>
+
+    <a href="/"
+       class="{{ 'active' if request.path == '/' else '' }}">
+
+        🏠 Home
+
+    </a>
+
+
+    <!-- PERCEPTRON -->
+
+    <div class="project-nav-label">
+
+        PERCEPTRON
+
+    </div>
+
+    <a href="/and"
+       class="{{ 'active' if request.path == '/and' else '' }}">
+
+        AND Gate
+
+    </a>
+
+    <a href="/or"
+       class="{{ 'active' if request.path == '/or' else '' }}">
+
+        OR Gate
+
+    </a>
+
+
+    <!-- MLP -->
+
+    <div class="project-nav-label">
+
+        MLP
+
+    </div>
+
+    <a href="/mlp"
+       class="{{ 'active' if request.path == '/mlp' else '' }}">
+
+        XOR Gate
+
+    </a>
+
+
+    <!-- DATASET -->
+
+    <div class="project-nav-label">
+
+        DATASET & ANALYSIS
+
+    </div>
+
+    <a href="/dataset"
+       class="{{ 'active' if request.path == '/dataset' else '' }}">
+
+        Load Dataset
+
+    </a>
+
+    <a href="/eda"
+       class="{{ 'active' if request.path == '/eda' else '' }}">
+
+        EDA Analysis
+
+    </a>
+
+
+    <!-- DEEP LEARNING MODELS -->
+
+    <div class="project-nav-label">
+
+        DEEP LEARNING MODELS
+
+    </div>
+
+    <a href="/ann"
+       class="{{ 'active' if request.path == '/ann' else '' }}">
+
+        ANN Model
+
+    </a>
+
+    <a href="/cnn"
+       class="{{ 'active' if request.path == '/cnn' else '' }}">
+
+        CNN Model
+
+    </a>
+
+    <a href="/rnn"
+       class="{{ 'active' if request.path == '/rnn' else '' }}">
+
+        RNN Model
+
+    </a>
+
+
+    <!-- ADVANCED MODELS -->
+
+    <div class="project-nav-label">
+
+        ADVANCED MODELS
+
+    </div>
+
+    <a href="/resnet"
+       class="{{ 'active' if request.path == '/resnet' else '' }}">
+
+        ResNet50
+
+    </a>
+
+    <a href="/convnext"
+       class="{{ 'active' if request.path == '/convnext' else '' }}">
+
+        ConvNeXtTiny
+
+    </a>
+
+    <a href="/efficientnet"
+       class="{{ 'active' if request.path == '/efficientnet' else '' }}">
+
+        EfficientNetB0
+
+    </a>
+
+
+    <!-- MODEL EVALUATION -->
+
+    <div class="project-nav-label">
+
+        MODEL EVALUATION
+
+    </div>
+
+    <a href="/testing"
+       class="{{ 'active' if request.path == '/testing' else '' }}">
+
+        ANN vs CNN
+
+    </a>
+
+    <a href="/comparison"
+       class="{{ 'active' if request.path == '/comparison' else '' }}">
+
+        Advanced Comparison
+
+    </a>
+
+    <a href="/final_evaluation"
+       class="{{ 'active' if request.path == '/final_evaluation' else '' }}">
+
+        Final Evaluation
+
+    </a>
+
+
+    <!-- FOOTER -->
+
+    <div class="project-sidebar-footer">
+
+        <p>● Local CPU Environment</p>
+
+        <small>8 Neural Network Types</small>
+
+        <br>
+
+        <small>6 Image Reconstruction Models</small>
+
+    </div>
+
+</aside>

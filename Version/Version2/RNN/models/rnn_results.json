@@ -1,0 +1,15 @@
+{
+    "model": "RNN",
+    "image_size": 128,
+    "epochs": 30,
+    "training_loss": 0.02619040012359619,
+    "validation_loss": 0.026358989998698235,
+    "best_validation_loss": 0.026284109801054,
+    "test_loss": 0.028420381247997284,
+    "test_mae": 0.13223277032375336,
+    "threshold": 0.05761681962758303,
+    "total_test_images": 86,
+    "accepted_images": 78,
+    "rejected_images": 8,
+    "acceptance_rate": 90.69767441860465
+}

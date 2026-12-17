@@ -1,0 +1,14 @@
+{
+    "model": "ConvNeXtTiny",
+    "image_size": 128,
+    "epochs": 30,
+    "training_loss": 0.005203937646001577,
+    "validation_loss": 0.006958261597901583,
+    "best_validation_loss": 0.006958261597901583,
+    "test_loss": 0.0068198274821043015,
+    "test_mae": 0.05800598859786987,
+    "threshold": 0.013689503772184253,
+    "total_test_images": 86,
+    "accepted_images": 79,
+    "acceptance_rate": 91.86046511627907
+}

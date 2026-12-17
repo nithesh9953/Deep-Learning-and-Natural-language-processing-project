@@ -1,0 +1,298 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Advanced Model Comparison</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="lab-body">
+
+<div class="lab-container">
+
+    <a href="/" style="color:#22d3ee;">
+
+        ← Back to Dashboard
+
+    </a>
+
+    <header class="lab-header">
+
+        <h1>Advanced Model Comparison</h1>
+
+        <p>
+
+            ResNet50 vs ConvNeXtTiny vs EfficientNetB0
+
+        </p>
+
+    </header>
+
+
+    <!-- BEST MODEL RESULTS -->
+
+    <div class="lab-grid">
+
+        <div class="lab-card lab-green">
+
+            <p>Lowest Test Reconstruction Loss</p>
+
+            <h2>
+
+                {{ comparison.best_reconstruction_model }}
+
+            </h2>
+
+        </div>
+
+        <div class="lab-card lab-cyan">
+
+            <p>Lowest Mean Absolute Error</p>
+
+            <h2>
+
+                {{ comparison.best_mae_model }}
+
+            </h2>
+
+        </div>
+
+        <div class="lab-card lab-purple">
+
+            <p>Highest Acceptance Rate</p>
+
+            <h2>
+
+                {{ comparison.highest_acceptance_model }}
+
+            </h2>
+
+        </div>
+
+        <div class="lab-card lab-orange">
+
+            <p>Lowest Validation Loss</p>
+
+            <h2>
+
+                {{ comparison.best_validation_model }}
+
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- PERFORMANCE TABLE -->
+
+    <h2 class="lab-section">
+
+        Model Performance Results
+
+    </h2>
+
+    <div class="lab-table-wrapper">
+
+        <table class="lab-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Model</th>
+
+                    <th>Epochs</th>
+
+                    <th>Training Loss</th>
+
+                    <th>Validation Loss</th>
+
+                    <th>Test MSE</th>
+
+                    <th>Test MAE</th>
+
+                    <th>Acceptance Rate</th>
+
+                    <th>Target Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for name, result in comparison.models.items() %}
+
+                <tr>
+
+                    <td>{{ name }}</td>
+
+                    <td>{{ result.epochs }}</td>
+
+                    <td>
+                        {{ "%.6f"|format(result.training_loss) }}
+                    </td>
+
+                    <td>
+                        {{ "%.6f"|format(result.validation_loss) }}
+                    </td>
+
+                    <td>
+                        {{ "%.6f"|format(result.test_loss) }}
+                    </td>
+
+                    <td>
+                        {{ "%.6f"|format(result.test_mae) }}
+                    </td>
+
+                    <td>
+                        {{ "%.2f"|format(result.acceptance_rate) }}%
+                    </td>
+
+                    <td>
+
+                        {% if result.acceptance_rate >= 90 %}
+
+                            <span style="color:#34d399;">
+
+                                Target Achieved
+
+                            </span>
+
+                        {% else %}
+
+                            <span style="color:#fb923c;">
+
+                                Below Target
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- COMPARISON GRAPHS -->
+
+    <h2 class="lab-section">
+
+        Performance Visualization
+
+    </h2>
+
+    <div class="lab-graph-grid">
+
+        {% for title, filename in graphs %}
+
+            <div class="lab-card lab-purple">
+
+                <h2>{{ title }}</h2>
+
+                <img class="lab-graph"
+
+                     src="{{ url_for(
+                         'static',
+                         filename='comparison/' + filename
+                     ) }}"
+
+                     alt="{{ title }}">
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- DOWNLOAD REPORT -->
+
+    <h2 class="lab-section">
+
+        Download Evaluation Report
+
+    </h2>
+
+    <div class="lab-grid">
+
+        <a class="lab-card lab-green"
+
+           href="{{ url_for(
+               'static',
+               filename='comparison/model_comparison.csv'
+           ) }}"
+
+           download>
+
+            <h2>Download CSV Report</h2>
+
+            <p>Complete model evaluation results</p>
+
+        </a>
+
+        <a class="lab-card lab-cyan"
+
+           href="{{ url_for(
+               'static',
+               filename='comparison/comparison_results.json'
+           ) }}"
+
+           download>
+
+            <h2>Download JSON Results</h2>
+
+            <p>Saved model performance data</p>
+
+        </a>
+
+    </div>
+
+    <div class="lab-card lab-orange">
+
+        <h2>Evaluation Note</h2>
+
+        <p>
+
+            All models use the Bercak Daun dataset.
+
+            Acceptance rate represents held-out Gray Spot
+
+            images within the reconstruction threshold.
+
+            It is not disease classification accuracy.
+
+        </p>
+
+    </div>
+
+    <footer class="lab-footer">
+
+        Corn Leaf Intelligence | Advanced Model Evaluation
+
+    </footer>
+
+</div>
+
+</body>
+
+</html>

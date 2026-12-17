@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ gate }} Gate</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div style="max-width:700px; margin:40px auto; padding:25px;">
+
+    <h1 style="color:#22d3ee;">
+        {{ gate }} Gate
+    </h1>
+
+    <p>Choose two inputs and predict the output.</p>
+
+    <form method="POST">
+
+        <label>Input 1:</label>
+
+        <select name="x1">
+            <option value="0" {% if request.form.get('x1') == '0' %}selected{% endif %}>0</option>
+            <option value="1" {% if request.form.get('x1') == '1' %}selected{% endif %}>1</option>
+        </select>
+
+        <br><br>
+
+        <label>Input 2:</label>
+
+        <select name="x2">
+            <option value="0" {% if request.form.get('x2') == '0' %}selected{% endif %}>0</option>
+            <option value="1" {% if request.form.get('x2') == '1' %}selected{% endif %}>1</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">Predict Output</button>
+
+    </form>
+
+    {% if result is not none %}
+        <h2 style="color:#34d399;">
+            Predicted Output: {{ result }}
+        </h2>
+    {% endif %}
+
+    <h2>Truth Table</h2>
+
+    <table border="1" cellpadding="15"
+           style="width:100%; text-align:center;
+                  border-collapse:collapse;">
+        <tr>
+            <th>Input 1</th>
+            <th>Input 2</th>
+            <th>Output</th>
+        </tr>
+
+        {% for row in truth_table %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/">← Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

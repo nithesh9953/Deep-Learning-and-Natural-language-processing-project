@@ -1,0 +1,793 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Final Model Evaluation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        .evaluation-note {
+            background: #142333;
+            border-left: 4px solid #fbbf24;
+            padding: 20px;
+            border-radius: 10px;
+            color: #cbd5e1;
+            line-height: 1.8;
+            margin-top: 20px;
+        }
+
+        .lab-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .lab-card {
+            min-width: 0;
+            overflow-wrap: break-word;
+        }
+
+        .progress-track {
+            height: 18px;
+            background: #334155;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+        }
+
+        .lab-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .lab-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .lab-table th,
+        .lab-table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #334155;
+            white-space: nowrap;
+        }
+
+        .lab-table th {
+            background: #1e293b;
+            color: #22d3ee;
+        }
+
+        .lab-table td {
+            color: #e2e8f0;
+        }
+
+        .lab-table tr:hover {
+            background: #1e293b;
+        }
+
+        .lab-graph-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .lab-graph {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .success-text {
+            color: #34d399;
+            font-weight: bold;
+        }
+
+        .warning-text {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+
+            .lab-grid,
+            .lab-graph-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="lab-body project-layout">
+
+{% include "sidebar.html" %}
+
+<main class="lab-container">
+
+
+    <!-- ==================================
+         PAGE HEADER
+         ================================== -->
+
+    <header class="lab-header">
+
+        <h1>🏆 Final Model Evaluation</h1>
+
+        <p>
+            ANN vs CNN vs RNN vs ResNet50
+            vs ConvNeXtTiny vs EfficientNetB0
+        </p>
+
+        <span class="lab-tag">
+
+            Bercak Daun Dataset |
+            Deep Learning Research
+
+        </span>
+
+    </header>
+
+
+    {% if report is defined
+          and report
+          and report.models is defined
+          and "RNN" in report.models %}
+
+
+    <!-- ==================================
+         SUMMARY CARDS
+         ================================== -->
+
+    <div class="lab-grid">
+
+        <div class="lab-card lab-cyan">
+
+            <span class="lab-icon">🧠</span>
+
+            <h2>{{ report.models | length }}</h2>
+
+            <p>Evaluated Models</p>
+
+        </div>
+
+        <div class="lab-card lab-green">
+
+            <span class="lab-icon">🎯</span>
+
+            <h2>{{ report.acceptance_target }}%</h2>
+
+            <p>Target Acceptance Rate</p>
+
+        </div>
+
+        <div class="lab-card lab-purple">
+
+            <span class="lab-icon">🖼️</span>
+
+            <h2>
+                {{ report.evaluation_resolution }}
+                ×
+                {{ report.evaluation_resolution }}
+            </h2>
+
+            <p>Common Evaluation Resolution</p>
+
+        </div>
+
+        <div class="lab-card lab-orange">
+
+            <span class="lab-icon">💻</span>
+
+            <h2>CPU</h2>
+
+            <p>Evaluation Environment</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================
+         BEST MODEL SUMMARY
+         ================================== -->
+
+    <h2 class="lab-section">
+
+        01 — Model Performance Summary
+
+    </h2>
+
+    <div class="lab-grid">
+
+        <div class="lab-card lab-yellow">
+
+            <span class="lab-icon">🏆</span>
+
+            <p>Selected Model — Validation MSE</p>
+
+            <h2>
+                {{ report.advanced_model_selected_by_validation }}
+            </h2>
+
+        </div>
+
+        <div class="lab-card lab-green">
+
+            <p>Lowest Test MSE</p>
+
+            <h2>
+                {{ report.advanced_model_lowest_test_mse }}
+            </h2>
+
+        </div>
+
+        <div class="lab-card lab-cyan">
+
+            <p>Lowest Test MAE</p>
+
+            <h2>
+                {{ report.advanced_model_lowest_test_mae }}
+            </h2>
+
+        </div>
+
+        <div class="lab-card lab-purple">
+
+            <p>Highest Acceptance Rate</p>
+
+            <h2>
+                {{ report.advanced_model_highest_acceptance }}
+            </h2>
+
+        </div>
+
+        <div class="lab-card lab-orange">
+
+            <p>Fewest Model Parameters</p>
+
+            <h2>{{ report.smallest_model }}</h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================
+         MODEL COMPARISON TABLE
+         ================================== -->
+
+    <h2 class="lab-section">
+
+        02 — Six Model Comparison Table
+
+    </h2>
+
+    <div class="lab-table-wrapper">
+
+        <table class="lab-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Model</th>
+
+                    <th>Input Size</th>
+
+                    <th>Parameters</th>
+
+                    <th>Validation MSE</th>
+
+                    <th>Test MSE</th>
+
+                    <th>Test MAE</th>
+
+                    <th>Test Images</th>
+
+                    <th>Accepted</th>
+
+                    <th>Rejected</th>
+
+                    <th>Acceptance Rate</th>
+
+                    <th>Target Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for name, result in report.models.items() %}
+
+                <tr>
+
+                    <td>
+
+                        <strong>{{ name }}</strong>
+
+                        {% if name in ["ANN", "CNN"] %}
+                            *
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {{ result.input_size }}
+                        ×
+                        {{ result.input_size }}
+
+                    </td>
+
+                    <td>
+
+                        {{ "{:,}".format(result.parameters) }}
+
+                    </td>
+
+                    <td>
+
+                        {{ "%.6f"|format(result.validation_mse) }}
+
+                    </td>
+
+                    <td>
+
+                        {{ "%.6f"|format(result.test_mse) }}
+
+                    </td>
+
+                    <td>
+
+                        {{ "%.6f"|format(result.test_mae) }}
+
+                    </td>
+
+                    <td>
+
+                        {{ result.total_test_images }}
+
+                    </td>
+
+                    <td class="success-text">
+
+                        {{ result.accepted_images }}
+
+                    </td>
+
+                    <td class="warning-text">
+
+                        {{ result.rejected_images }}
+
+                    </td>
+
+                    <td>
+
+                        {{ "%.2f"|format(result.acceptance_rate) }}%
+
+                    </td>
+
+                    <td>
+
+                        {% if result.target_achieved %}
+
+                            <span class="success-text">
+
+                                Achieved
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="warning-text">
+
+                                Below Target
+
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <p class="warning-text">
+
+        * ANN and CNN results are preliminary
+        because their earlier training split
+        may overlap with the current test dataset.
+
+    </p>
+
+
+    <!-- ==================================
+         INDIVIDUAL MODEL PERFORMANCE
+         ================================== -->
+
+    <h2 class="lab-section">
+
+        03 — Individual Model Performance
+
+    </h2>
+
+    <div class="lab-grid">
+
+        {% set colors = {
+
+            "ANN": "lab-pink",
+
+            "CNN": "lab-green",
+
+            "RNN": "lab-yellow",
+
+            "ResNet50": "lab-cyan",
+
+            "ConvNeXtTiny": "lab-purple",
+
+            "EfficientNetB0": "lab-orange"
+
+        } %}
+
+
+        {% for name, result in report.models.items() %}
+
+            <div class="lab-card {{ colors.get(name, 'lab-cyan') }}">
+
+                <h2>{{ name }}</h2>
+
+                <p>Test Acceptance Rate</p>
+
+                <h2>
+
+                    {{ "%.2f"|format(result.acceptance_rate) }}%
+
+                </h2>
+
+
+                <div class="progress-track">
+
+                    <div class="progress-fill"
+
+                         style="
+                         width: {{ result.acceptance_rate }}%;
+                         background:
+                         {{ '#34d399'
+                            if result.target_achieved
+                            else '#fb923c' }};
+                         ">
+
+                    </div>
+
+                </div>
+
+
+                <p>
+
+                    Test MSE:
+
+                    {{ "%.6f"|format(result.test_mse) }}
+
+                </p>
+
+                <p>
+
+                    Test MAE:
+
+                    {{ "%.6f"|format(result.test_mae) }}
+
+                </p>
+
+                <p>
+
+                    Accepted:
+
+                    {{ result.accepted_images }}
+
+                    /
+
+                    {{ result.total_test_images }}
+
+                </p>
+
+                <p>
+
+                    Rejected:
+
+                    {{ result.rejected_images }}
+
+                </p>
+
+                <p>
+
+                    Threshold:
+
+                    {{ "%.6f"|format(result.threshold) }}
+
+                </p>
+
+                <p>
+
+                    {{ result.evaluation_status }}
+
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- ==================================
+         COMPARISON GRAPHS
+         ================================== -->
+
+    <h2 class="lab-section">
+
+        04 — Performance Comparison Graphs
+
+    </h2>
+
+
+    {% set all_graphs = [
+
+        (
+            "Mean Squared Error",
+            "final_mse.png"
+        ),
+
+        (
+            "Mean Absolute Error",
+            "final_mae.png"
+        ),
+
+        (
+            "Acceptance Rate Comparison",
+            "final_acceptance.png"
+        ),
+
+        (
+            "Validation Loss Comparison",
+            "final_validation.png"
+        ),
+
+        (
+            "Model Parameter Comparison",
+            "final_parameters.png"
+        ),
+
+        (
+            "Rejected Image Comparison",
+            "final_rejected.png"
+        )
+
+    ] %}
+
+
+    <div class="lab-graph-grid">
+
+        {% for title, filename in all_graphs %}
+
+            <div class="lab-card lab-cyan">
+
+                <h2>{{ title }}</h2>
+
+                <img
+
+                    class="lab-graph"
+
+                    src="{{ url_for(
+                        'static',
+                        filename='final_evaluation/' + filename
+                    ) }}"
+
+                    alt="{{ title }}"
+
+                    loading="lazy">
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- ==================================
+         DOWNLOAD REPORTS
+         ================================== -->
+
+    <h2 class="lab-section">
+
+        05 — Download Evaluation Reports
+
+    </h2>
+
+    <div class="lab-grid">
+
+        <a class="lab-card lab-green"
+
+           href="{{ url_for(
+               'static',
+               filename='final_evaluation/final_report.csv'
+           ) }}"
+
+           download>
+
+            <span class="lab-icon">📊</span>
+
+            <h2>Download CSV Report</h2>
+
+            <p>
+                Complete six-model comparison
+                and evaluation metrics.
+            </p>
+
+        </a>
+
+
+        <a class="lab-card lab-purple"
+
+           href="{{ url_for(
+               'static',
+               filename='final_evaluation/final_results.json'
+           ) }}"
+
+           download>
+
+            <span class="lab-icon">📁</span>
+
+            <h2>Download JSON Report</h2>
+
+            <p>
+                Complete model evaluation data.
+            </p>
+
+        </a>
+
+    </div>
+
+
+    <!-- ==================================
+         RESEARCH LIMITATIONS
+         ================================== -->
+
+    <h2 class="lab-section">
+
+        06 — Research Information
+
+    </h2>
+
+    <div class="evaluation-note">
+
+        <h2 class="warning-text">
+
+            Evaluation Limitations
+
+        </h2>
+
+        <ul>
+
+            {% for limitation in report.limitations %}
+
+                <li>{{ limitation }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+        <p>
+
+            Model selection is based on validation MSE
+            among RNN, ResNet50, ConvNeXtTiny and
+            EfficientNetB0.
+
+        </p>
+
+        <p>
+
+            The acceptance target is 90%.
+
+            Acceptance rate is not disease
+            classification accuracy.
+
+        </p>
+
+    </div>
+
+
+    {% else %}
+
+
+    <!-- RESULTS NOT GENERATED YET -->
+
+    <div class="evaluation-note">
+
+        <h2>Evaluation Results Not Available</h2>
+
+        <p>
+
+            Please run final_evaluation.py
+            to generate the updated six-model report.
+
+        </p>
+
+        <pre>python final_evaluation.py</pre>
+
+        <a href="/" class="success-text">
+
+            Return to Dashboard
+
+        </a>
+
+    </div>
+
+
+    {% endif %}
+
+
+    <!-- ==================================
+         FOOTER
+         ================================== -->
+
+    <footer class="lab-footer">
+
+        <h3 style="color:#34d399;">
+
+            🌿 Corn Leaf Intelligence
+
+        </h3>
+
+        <p>Final Six Model Evaluation</p>
+
+        <p>
+
+            ANN | CNN | RNN | ResNet50 |
+            ConvNeXtTiny | EfficientNetB0
+
+        </p>
+
+        <p>
+
+            Python | Flask | TensorFlow |
+            Bercak Daun Dataset
+
+        </p>
+
+    </footer>
+
+</main>
+
+</body>
+
+</html>

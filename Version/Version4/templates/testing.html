@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Model Testing</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div style="padding:35px;">
+
+    <a href="/">← Back to Dashboard</a>
+
+    <h1 style="color:#a78bfa;">
+        Model Testing & Comparison
+    </h1>
+
+    <p>ANN vs CNN - Bercak Daun Dataset</p>
+
+    <section class="stats">
+
+        <div class="stat pink">
+            <h2>{{ ann_loss }}</h2>
+            <p>ANN Training Loss</p>
+        </div>
+
+        <div class="stat green">
+            <h2>{{ cnn_loss }}</h2>
+            <p>CNN Training Loss</p>
+        </div>
+
+        <div class="stat purple">
+            <h2>{{ ann_val }}</h2>
+            <p>ANN Validation Loss</p>
+        </div>
+
+        <div class="stat cyan">
+            <h2>{{ cnn_val }}</h2>
+            <p>CNN Validation Loss</p>
+        </div>
+
+    </section>
+
+    <div class="card violet">
+
+        <h2>Model Performance Comparison</h2>
+
+        <img src="data:image/png;base64,{{ chart }}"
+             style="width:100%;">
+
+    </div>
+
+    <br>
+
+    <h2>Validation Loss Comparison</h2>
+
+    <div class="card green">
+
+        <h2>{{ best_model }}</h2>
+
+        <p>Model with lower final validation loss.</p>
+
+    </div>
+
+    <br>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <h2>Test Both Models</h2>
+
+        <p>Upload a corn leaf image.</p>
+
+        <input type="file" name="file"
+               accept="image/*" required>
+
+        <button type="submit">Compare Models</button>
+
+    </form>
+
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+
+    {% if ann_error is defined %}
+
+    <h2>Image Testing Results</h2>
+
+    <section class="cards">
+
+        <div class="card cyan">
+
+            <h3>Original Image</h3>
+
+            <img src="data:image/png;base64,{{ original }}"
+                 style="width:100%;">
+
+        </div>
+
+        <div class="card pink">
+
+            <h3>ANN Reconstruction</h3>
+
+            <img src="data:image/png;base64,{{ ann_image }}"
+                 style="width:100%;">
+
+            <p>Error: {{ ann_error }}</p>
+
+        </div>
+
+        <div class="card green">
+
+            <h3>CNN Reconstruction</h3>
+
+            <img src="data:image/png;base64,{{ cnn_image }}"
+                 style="width:100%;">
+
+            <p>Error: {{ cnn_error }}</p>
+
+        </div>
+
+    </section>
+
+    <br>
+
+    <div class="card violet">
+
+        <h2>{{ image_winner }}</h2>
+
+        <p>Better reconstruction for this uploaded image.</p>
+
+    </div>
+
+    {% endif %}
+
+    <p>
+        This comparison measures image reconstruction,
+        not disease classification accuracy.
+    </p>
+
+</div>
+
+</body>
+</html>

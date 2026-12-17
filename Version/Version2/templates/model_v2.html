@@ -1,0 +1,527 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ model_name }} - Corn Leaf Intelligence</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        .model-panel {
+            background: #142333;
+            border: 1px solid #334155;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            color: #e2e8f0;
+        }
+
+        .model-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .model-image {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .training-graph {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .upload-input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 15px;
+            background: #1e293b;
+            color: white;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .predict-button {
+            background: #059669;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .predict-button:hover {
+            background: #10b981;
+        }
+
+        .predict-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .error-message {
+            color: #fca5a5;
+            background: #3f1d24;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .information-message {
+            color: #fbbf24;
+            background: #29261c;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            line-height: 1.7;
+        }
+
+        .result-value {
+            color: #34d399;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .image-container {
+            text-align: center;
+        }
+
+    </style>
+
+</head>
+
+<body class="lab-body project-layout">
+
+{% include "sidebar.html" %}
+
+<main class="lab-container">
+
+
+    <!-- PAGE HEADER -->
+
+    <header class="lab-header">
+
+        <h1>{{ model_name }} Model</h1>
+
+        <p>{{ config.description }}</p>
+
+        <span class="lab-tag">
+
+            Version 2.0 | Deep Learning Models
+
+        </span>
+
+    </header>
+
+
+    <!-- MODEL INFORMATION -->
+
+    <h2 class="lab-section">
+
+        Model Overview
+
+    </h2>
+
+    <div class="model-grid">
+
+        <div class="lab-card lab-cyan">
+
+            <h2>{{ model_name }}</h2>
+
+            <p>Neural Network Architecture</p>
+
+        </div>
+
+        <div class="lab-card lab-purple">
+
+            <h2>
+
+                {{ config.size }} × {{ config.size }}
+
+            </h2>
+
+            <p>Input Image Resolution</p>
+
+        </div>
+
+        <div class="lab-card lab-green">
+
+            <h2>CPU</h2>
+
+            <p>Processing Device</p>
+
+        </div>
+
+        <div class="lab-card lab-yellow">
+
+            <h2>
+
+                {% if model_available %}
+
+                    Ready
+
+                {% else %}
+
+                    Missing
+
+                {% endif %}
+
+            </h2>
+
+            <p>Trained Model Status</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- SAVED PERFORMANCE RESULTS -->
+
+    <h2 class="lab-section">
+
+        Saved Model Performance
+
+    </h2>
+
+    <div class="model-grid">
+
+        <div class="lab-card lab-green">
+
+            <p>Test MSE</p>
+
+            <h2>
+
+                {% if results.get("test_loss") is not none %}
+
+                    {{ "%.6f"|format(results.test_loss) }}
+
+                {% else %}
+
+                    N/A
+
+                {% endif %}
+
+            </h2>
+
+        </div>
+
+        <div class="lab-card lab-cyan">
+
+            <p>Test MAE</p>
+
+            <h2>
+
+                {% if results.get("test_mae") is not none %}
+
+                    {{ "%.6f"|format(results.test_mae) }}
+
+                {% else %}
+
+                    N/A
+
+                {% endif %}
+
+            </h2>
+
+        </div>
+
+        <div class="lab-card lab-purple">
+
+            <p>Test Acceptance Rate</p>
+
+            <h2>
+
+                {% if results.get("acceptance_rate") is not none %}
+
+                    {{ "%.2f"|format(results.acceptance_rate) }}%
+
+                {% else %}
+
+                    N/A
+
+                {% endif %}
+
+            </h2>
+
+        </div>
+
+        <div class="lab-card lab-orange">
+
+            <p>Training Epochs</p>
+
+            <h2>
+
+                {{ history.get("loss", []) | length }}
+
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- TRAINING GRAPHS -->
+
+    <h2 class="lab-section">
+
+        Training and Performance Graphs
+
+    </h2>
+
+    {% if graphs %}
+
+        <div class="model-grid">
+
+            {% for graph in graphs %}
+
+                <div class="model-panel">
+
+                    <h3>
+
+                        {{ graph.replace(".png", "")
+                                .replace("_", " ")
+                                .title() }}
+
+                    </h3>
+
+                    <img
+
+                        class="training-graph"
+
+                        src="{{ url_for(
+                            'model_graph',
+                            model_key=model_key,
+                            filename=graph
+                        ) }}"
+
+                        alt="{{ graph }}">
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="information-message">
+
+            Saved training graphs are not available.
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- IMAGE UPLOAD -->
+
+    <h2 class="lab-section">
+
+        Upload Corn Leaf Image
+
+    </h2>
+
+    <div class="model-panel">
+
+        <h2>Analyze Using {{ model_name }}</h2>
+
+        <p>
+
+            Select a corn leaf image to generate
+            its reconstructed output.
+
+        </p>
+
+        {% if not model_available %}
+
+            <div class="information-message">
+
+                Trained model weights are not available.
+
+                Configure CORN_MODEL_DIR to point
+                to the original trained models.
+
+            </div>
+
+        {% endif %}
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            <input type="file"
+
+                   name="image"
+
+                   class="upload-input"
+
+                   accept="image/jpeg,image/png,image/bmp"
+
+                   required>
+
+            <button type="submit"
+
+                    class="predict-button"
+
+                    {% if not model_available %}
+                        disabled
+                    {% endif %}>
+
+                Analyze Using {{ model_name }}
+
+            </button>
+
+        </form>
+
+        {% if error %}
+
+            <div class="error-message">
+
+                {{ error }}
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- IMAGE RECONSTRUCTION RESULTS -->
+
+    {% if original_image and reconstructed_image %}
+
+        <h2 class="lab-section">
+
+            Image Reconstruction Results
+
+        </h2>
+
+        <div class="model-grid">
+
+            <div class="model-panel image-container">
+
+                <h3>Original Image</h3>
+
+                <img class="model-image"
+
+                     src="data:image/png;base64,{{ original_image }}"
+
+                     alt="Original corn leaf">
+
+            </div>
+
+            <div class="model-panel image-container">
+
+                <h3>Reconstructed Image</h3>
+
+                <img class="model-image"
+
+                     src="data:image/png;base64,{{ reconstructed_image }}"
+
+                     alt="Reconstructed corn leaf">
+
+            </div>
+
+        </div>
+
+
+        <!-- ERROR METRICS -->
+
+        <div class="model-grid">
+
+            <div class="lab-card lab-cyan">
+
+                <p>Mean Squared Error</p>
+
+                <div class="result-value">
+
+                    {{ "%.6f"|format(mse) }}
+
+                </div>
+
+            </div>
+
+            <div class="lab-card lab-purple">
+
+                <p>Mean Absolute Error</p>
+
+                <div class="result-value">
+
+                    {{ "%.6f"|format(mae) }}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="model-panel">
+
+            <h2>Analysis Result</h2>
+
+            <p class="result-value">
+
+                {{ prediction }}
+
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- RESEARCH NOTE -->
+
+    <div class="information-message">
+
+        <strong>Research Information:</strong>
+
+        This model uses the Bercak Daun dataset
+        for one-class image reconstruction.
+
+        Reconstruction error and acceptance rate
+        do not establish disease classification accuracy.
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer class="lab-footer">
+
+        <h3>🌿 Corn Leaf Intelligence</h3>
+
+        <p>Version 2.0 - Deep Learning Models</p>
+
+        <p>ANN | CNN | RNN</p>
+
+        <a href="/" style="color:#34d399;">
+
+            Return to Dashboard
+
+        </a>
+
+    </footer>
+
+</main>
+
+</body>
+
+</html>
